@@ -31,6 +31,12 @@ def main() -> None:
         )
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    # The judge reads a single sentence of advice: exactly one terminal
+    # mark, and it must sit at the end — a second sentence would be
+    # judged as a different, longer entry.
+    terminators = line.count(".") + line.count("!") + line.count("?")
+    if terminators != 1 or line[-1] not in ".!?":
+        raise ValueError("entry must be exactly one sentence")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
